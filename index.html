@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Moura · Full Stack</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0a0e17;
+      color: #e8edf5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      width: 100%;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0 1.2rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-initials {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #4a7aff, #7c5cfc);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(74, 122, 255, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-initials:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text .name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .logo-text .title {
+      font-size: 0.8rem;
+      color: #8899c7;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .header-nav a {
+      color: #8899c7;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: 0.2s;
+      position: relative;
+      padding: 0.2rem 0;
+    }
+
+    .header-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #4a7aff;
+      transition: 0.3s;
+    }
+
+    .header-nav a:hover {
+      color: #fff;
+    }
+
+    .header-nav a:hover::after {
+      width: 100%;
+    }
+
+    .header-nav a i {
+      margin-right: 6px;
+      color: #4a7aff;
+    }
+
+    .header-badge {
+      background: rgba(74, 122, 255, 0.12);
+      border: 1px solid rgba(74, 122, 255, 0.2);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      color: #7a9eff;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      align-items: center;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .hero-left .tagline {
+      font-size: 0.85rem;
+      color: #6d8ad0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .hero-left h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .hero-left h1 span {
+      background: linear-gradient(135deg, #4a7aff, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-left .description {
+      font-size: 1.05rem;
+      color: #a0b4d9;
+      line-height: 1.6;
+      max-width: 90%;
+    }
+
+    .hero-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.3rem;
+    }
+
+    .hero-tech .tech-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #bccdf5;
+      transition: all 0.3s ease;
+      cursor: default;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-tech .tech-item i {
+      color: #4a7aff;
+      font-size: 0.75rem;
+    }
+
+    .hero-tech .tech-item:hover {
+      background: rgba(74, 122, 255, 0.1);
+      border-color: rgba(74, 122, 255, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(74, 122, 255, 0.08);
+    }
+
+    /* ===== REDE / CONEXÕES (substitui a foto) ===== */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .network-container {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .network-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .network-svg circle {
+      transition: all 0.4s ease;
+    }
+
+    .network-svg circle:hover {
+      r: 8;
+      fill: #4a7aff;
+    }
+
+    .network-svg .node-main {
+      fill: #4a7aff;
+      filter: drop-shadow(0 0 20px rgba(74, 122, 255, 0.3));
+    }
+
+    .network-svg .node-secondary {
+      fill: #6d8ad0;
+      opacity: 0.7;
+    }
+
+    .network-svg .node-small {
+      fill: #8899c7;
+      opacity: 0.5;
+    }
+
+    .network-svg .line {
+      stroke: rgba(74, 122, 255, 0.15);
+      stroke-width: 1.5;
+      transition: 0.3s;
+    }
+
+    .network-svg .line:hover {
+      stroke: rgba(74, 122, 255, 0.4);
+      stroke-width: 2.5;
+    }
+
+    .network-labels {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .network-labels span {
+      position: absolute;
+      font-size: 0.6rem;
+      color: #6d8ad0;
+      background: rgba(10, 14, 23, 0.8);
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(74, 122, 255, 0.08);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .network-labels span:nth-child(1) { top: 5%; left: 10%; }
+    .network-labels span:nth-child(2) { top: 15%; right: 5%; }
+    .network-labels span:nth-child(3) { bottom: 20%; left: 5%; }
+    .network-labels span:nth-child(4) { bottom: 10%; right: 10%; }
+    .network-labels span:nth-child(5) { top: 45%; left: -5%; }
+    .network-labels span:nth-child(6) { top: 50%; right: -5%; }
+
+    /* ===== SOBRE MIM (seção extra) ===== */
+    .about-section {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 24px;
+      padding: 2.2rem 2.5rem;
+      margin-bottom: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      transition: 0.3s;
+    }
+
+    .about-section:hover {
+      border-color: rgba(74, 122, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .about-left h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-left h2 i {
+      color: #4a7aff;
+    }
+
+    .about-left p {
+      color: #a0b4d9;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .about-left .highlight {
+      color: #7a9eff;
+      font-weight: 500;
+    }
+
+    .about-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .about-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #bccdf5;
+      font-size: 0.9rem;
+    }
+
+    .about-item i {
+      color: #4a7aff;
+      width: 20px;
+      font-size: 0.9rem;
+    }
+
+    .about-item strong {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* ===== FRASE ===== */
+    .quote-section {
+      text-align: center;
+      padding: 2rem 0 2.5rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      margin-bottom: 3rem;
+    }
+
+    .quote-section blockquote {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #c8d8f5;
+      line-height: 1.5;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .quote-section blockquote i {
+      color: #4a7aff;
+      margin: 0 0.5rem;
+    }
+
+    /* ===== PROJETOS ===== */
+    .projects-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #c8d8f5;
+      margin-bottom: 1.8rem;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .projects-title i {
+      color: #4a7aff;
+    }
+
+    .projects-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(74, 122, 255, 0.2), transparent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 24px;
+      padding: 1.8rem 1.8rem 2rem;
+      transition: all 0.3s ease;
+      cursor: default;
+      backdrop-filter: blur(4px);
+    }
+
+    .project-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(74, 122, 255, 0.2);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-card .card-icon {
+      font-size: 2rem;
+      color: #4a7aff;
+      margin-bottom: 1rem;
+      display: inline-block;
+      background: rgba(74, 122, 255, 0.08);
+      padding: 0.6rem;
+      border-radius: 14px;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-card .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.8rem 0 1rem;
+    }
+
+    .project-card .card-tags span {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.15rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      color: #8899c7;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .project-card p {
+      color: #a0b4d9;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .project-card .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1.2rem;
+      color: #4a7aff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .project-card .card-link:hover {
+      border-bottom-color: #4a7aff;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 2rem 0 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .footer-section .contact-info {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-section .contact-info a {
+      color: #8899c7;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-section .contact-info a:hover {
+      color: #4a7aff;
+    }
+
+    .footer-section .contact-info a i {
+      color: #4a7aff;
+    }
+
+    .footer-badge {
+      background: rgba(74, 122, 255, 0.08);
+      border: 1px solid rgba(74, 122, 255, 0.1);
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #7a9eff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .footer-badge:hover {
+      background: rgba(74, 122, 255, 0.15);
+      border-color: rgba(74, 122, 255, 0.3);
+    }
+
+    .footer-badge i {
+      color: #4a7aff;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .hero-left .description {
+        max-width: 100%;
+      }
+
+      .hero-tech {
+        justify-content: center;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .hero-left h1 {
+        font-size: 2.5rem;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 1.2rem;
+      }
+
+      .about-section {
+        grid-template-columns: 1fr;
+        padding: 1.8rem 1.5rem;
+        gap: 1.5rem;
+      }
+
+      .quote-section blockquote {
+        font-size: 1.2rem;
+      }
+
+      .footer-section {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .hero-left h1 {
+        font-size: 2rem;
+      }
+
+      .logo-text .name {
+        font-size: 1.2rem;
+      }
+
+      .logo-initials {
+        width: 48px;
+        height: 48px;
+        font-size: 1.4rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        padding: 1rem 0.8rem;
+      }
+
+      .network-container {
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-initials">MM</div>
+        <div class="logo-text">
+          <span class="name">Maria Moura</span>
+          <span class="title">Desenvolvedora Full Stack</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="#sobre"><i class="fas fa-user"></i> Sobre</a>
+        <a href="#projetos"><i class="fas fa-folder-open"></i> Projetos</a>
+        <a href="#contato"><i class="fas fa-envelope"></i> Contato</a>
+        <span class="header-badge"><i class="fas fa-code"></i> full stack</span>
+      </nav>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="sobre">
+      <div class="hero-left">
+        <div class="tagline"><i class="fas fa-arrow-right" style="color:#4a7aff; margin-right:6px;"></i> Olá, eu sou</div>
+        <h1>Maria <span>Moura</span></h1>
+        <p class="description">
+          Transformo ideias em soluções digitais completas, com interfaces intuitivas e aplicações robustas.
+        </p>
+        <div class="hero-tech">
+          <span class="tech-item"><i class="fab fa-html5"></i> HTML</span>
+          <span class="tech-item"><i class="fab fa-css3-alt"></i> CSS</span>
+          <span class="tech-item"><i class="fab fa-js"></i> JavaScript</span>
+          <span class="tech-item"><i class="fab fa-python"></i> Python</span>
+          <span class="tech-item"><i class="fas fa-plug"></i> APIs</span>
+          <span class="tech-item"><i class="fas fa-database"></i> SQL</span>
+          <span class="tech-item"><i class="fab fa-react"></i> React</span>
+          <span class="tech-item"><i class="fab fa-node-js"></i> Node.js</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="network-container">
+          <!-- SVG da rede de conexões -->
+          <svg class="network-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <!-- Linhas de conexão -->
+            <line x1="200" y1="200" x2="80" y2="80" class="line" />
+            <line x1="200" y1="200" x2="320" y2="80" class="line" />
+            <line x1="200" y1="200" x2="80" y2="320" class="line" />
+            <line x1="200" y1="200" x2="320" y2="320" class="line" />
+            <line x1="200" y1="200" x2="140" y2="60" class="line" />
+            <line x1="200" y1="200" x2="260" y2="60" class="line" />
+            <line x1="200" y1="200" x2="60" y2="200" class="line" />
+            <line x1="200" y1="200" x2="340" y2="200" class="line" />
+            <line x1="200" y1="200" x2="140" y2="340" class="line" />
+            <line x1="200" y1="200" x2="260" y2="340" class="line" />
+            <line x1="200" y1="200" x2="200" y2="60" class="line" />
+            <line x1="200" y1="200" x2="200" y2="340" class="line" />
+            <!-- Conexões secundárias -->
+            <line x1="80" y1="80" x2="140" y2="60" class="line" />
+            <line x1="320" y1="80" x2="260" y2="60" class="line" />
+            <line x1="80" y1="320" x2="140" y2="340" class="line" />
+            <line x1="320" y1="320" x2="260" y2="340" class="line" />
+            <line x1="80" y1="80" x2="60" y2="200" class="line" />
+            <line x1="320" y1="80" x2="340" y2="200" class="line" />
+            <line x1="80" y1="320" x2="60" y2="200" class="line" />
+            <line x1="320" y1="320" x2="340" y2="200" class="line" />
+
+            <!-- Nó central (principal) -->
+            <circle cx="200" cy="200" r="28" class="node-main" />
+            <circle cx="200" cy="200" r="18" fill="#fff" opacity="0.3" />
+
+            <!-- Nós secundários -->
+            <circle cx="80" cy="80" r="10" class="node-secondary" />
+            <circle cx="320" cy="80" r="10" class="node-secondary" />
+            <circle cx="80" cy="320" r="10" class="node-secondary" />
+            <circle cx="320" cy="320" r="10" class="node-secondary" />
+
+            <!-- Nós menores -->
+            <circle cx="140" cy="60" r="6" class="node-small" />
+            <circle cx="260" cy="60" r="6" class="node-small" />
+            <circle cx="60" cy="200" r="6" class="node-small" />
+            <circle cx="340" cy="200" r="6" class="node-small" />
+            <circle cx="140" cy="340" r="6" class="node-small" />
+            <circle cx="260" cy="340" r="6" class="node-small" />
+            <circle cx="200" cy="60" r="6" class="node-small" />
+            <circle cx="200" cy="340" r="6" class="node-small" />
+
+            <!-- Ícones dentro dos nós (via texto) -->
+            <text x="190" y="206" font-size="16" fill="#fff" font-weight="700">MM</text>
+            <text x="72" y="85" font-size="12" fill="#6d8ad0">⚡</text>
+            <text x="312" y="85" font-size="12" fill="#6d8ad0">☁</text>
+            <text x="72" y="325" font-size="12" fill="#6d8ad0">🗄</text>
+            <text x="312" y="325" font-size="12" fill="#6d8ad0">🔗</text>
+            <text x="135" y="65" font-size="10" fill="#8899c7">🖥</text>
+            <text x="255" y="65" font-size="10" fill="#8899c7">📱</text>
+            <text x="52" y="205" font-size="10" fill="#8899c7">🌐</text>
+            <text x="332" y="205" font-size="10" fill="#8899c7">📡</text>
+            <text x="135" y="345" font-size="10" fill="#8899c7">🔐</text>
+            <text x="255" y="345" font-size="10" fill="#8899c7">🤖</text>
+          </svg>
+
+          <!-- Labels flutuantes -->
+          <div class="network-labels">
+            <span>HTML/CSS</span>
+            <span>JavaScript</span>
+            <span>Python</span>
+            <span>APIs</span>
+            <span>SQL</span>
+            <span>React</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOBRE MIM (detalhado) ===== -->
+    <section class="about-section">
+      <div class="about-left">
+        <h2><i class="fas fa-user-astronaut"></i> Sobre Mim</h2>
+        <p>
+          Sou <span class="highlight">Maria Moura</span>, desenvolvedora Full Stack apaixonada por tecnologia e por criar soluções que fazem a diferença na vida das pessoas. 
+          <br><br>
+          Sou formada em <span class="highlight">Análise e Desenvolvimento de Sistemas</span> e tenho como missão transformar ideias em produtos digitais completos, com interfaces intuitivas e arquiteturas robustas.
+          <br><br>
+          Acredito que a tecnologia deve ser acessível, escalável e, acima de tudo, centrada nas pessoas. Por isso, busco sempre aliar boas práticas de desenvolvimento com uma experiência de usuário excepcional.
+        </p>
+      </div>
+      <div class="about-right">
+        <div class="about-item">
+          <i class="fas fa-graduation-cap"></i>
+          <span><strong>Formação:</strong> Análise e Desenvolvimento de Sistemas</span>
+        </div>
+        <div class="about-item">
+          <i class="fas fa-bullseye"></i>
+          <span><strong>Foco:</strong> Desenvolvimento com qualidade e escalabilidade</span>
+        </div>
+        <div class="about-item">
+          <i class="fas fa-flag"></i>
+          <span><strong>Objetivo:</strong> Criar soluções que geram valor e experiência para pessoas</span>
+        </div>
+        <div class="about-item">
+          <i class="fas fa-seedling"></i>
+          <span><strong>Atualmente:</strong> Aprimorando conhecimentos em arquitetura e boas práticas</span>
+        </div>
+        <div class="about-item">
+          <i class="fas fa-heart" style="color: #f472b6;"></i>
+          <span><strong>Interesses:</strong> UX/UI, arquitetura de software, inovação e tecnologia social</span>
+        </div>
+        <div class="about-item">
+          <i class="fas fa-code"></i>
+          <span><strong>Stack:</strong> HTML, CSS, JS, Python, React, Node.js, SQL, APIs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FRASE ===== -->
+    <div class="quote-section">
+      <blockquote>
+        <i class="fas fa-quote-left"></i>
+        Criar soluções que geram valor e experiência para pessoas
+        <i class="fas fa-quote-right"></i>
+      </blockquote>
+    </div>
+
+    <!-- ===== PROJETOS ===== -->
+    <div class="projects-title" id="projetos">
+      <i class="fas fa-folder-open"></i> Projetos em destaque
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="card-icon"><i class="fas fa-globe"></i></div>
+        <h3>Landing Page</h3>
+        <div class="card-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JS</span>
+        </div>
+        <p>Interface moderna e responsiva com animações suaves e foco em experiência do usuário.</p>
+        <a href="#" class="card-link">Ver projeto <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="project-card">
+        <div class="card-icon"><i class="fas fa-robot"></i></div>
+        <h3>Chatbot com Python</h3>
+        <div class="card-tags">
+          <span>Python</span>
+          <span>API</span>
+          <span>NLP</span>
+        </div>
+        <p>Assistente virtual com processamento de linguagem natural e integração com APIs externas.</p>
+        <a href="#" class="card-link">Ver projeto <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="project-card">
+        <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+        <h3>E-commerce API</h3>
+        <div class="card-tags">
+          <span>Node.js</span>
+          <span>SQL</span>
+          <span>REST</span>
+        </div>
+        <p>API escalável para e-commerce com autenticação, carrinho e integração com pagamentos.</p>
+        <a href="#" class="card-link">Ver projeto <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="project-card">
+        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Dashboard Analytics</h3>
+        <div class="card-tags">
+          <span>React</span>
+          <span>D3.js</span>
+          <span>API</span>
+        </div>
+        <p>Dashboard interativo para visualização de dados em tempo real com gráficos dinâmicos.</p>
+        <a href="#" class="card-link">Ver projeto <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer-section" id="contato">
+      <div class="contact-info">
+        <a href="#"><i class="fas fa-envelope"></i> maria@dev.com</a>
+        <a href="#"><i class="fab fa-github"></i> github/mariamoura</a>
+        <a href="#"><i class="fab fa-linkedin"></i> linkedin/in/mariamoura</a>
+        <a href="#"><i class="fab fa-instagram"></i> @mariamoura.dev</a>
+      </div>
+      <div class="footer-badge">
+        <i class="fas fa-paper-plane"></i>
+        <span>HTTP Request · GET /contato</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Interação nos links dos projetos
+    document.querySelectorAll('.project-card .card-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('🚀 Projeto em desenvolvimento! Em breve mais detalhes.');
+      });
+    });
+
+    // Interação no badge de contato
+    document.querySelector('.footer-badge')?.addEventListener('click', function() {
+      alert('📬 Simulação de requisição HTTP: GET /contato\nPortfólio Maria Moura');
+    });
+
+    // Navegação suave
+    document.querySelectorAll('.header-nav a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    console.log('✨ Portfólio Maria Moura — Full Stack Developer');
+    console.log('💡 Rede de conexões interativa!');
+  </script>
+</body>
+</html>
+
